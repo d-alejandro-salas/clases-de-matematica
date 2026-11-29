@@ -15,7 +15,7 @@ import TrigExerciseCard from '@/components/material/TrigExerciseCard';
 
 const TITLE = 'Trigonometría: ejercicios con respuestas para autocorregirte';
 const DESCRIPTION =
-  '38 ejercicios de trigonometría con respuestas ocultas: razones trigonométricas, triángulos rectángulos, problemas de aplicación, teorema del seno y del coseno.';
+  '43 ejercicios de trigonometría con respuestas ocultas: razones trigonométricas, triángulos rectángulos, problemas de aplicación, teorema del seno y del coseno.';
 const PATH = CANONICAL.trigonometria;
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, type: 'article' });
