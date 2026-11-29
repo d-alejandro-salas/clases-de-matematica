@@ -8,5 +8,8 @@ export default function sitemap() {
     { url: abs('/'), lastModified: '2026-10-11', priority: 1.0 },
     { url: abs(CANONICAL.funciones), lastModified: '2026-10-11', priority: 0.7 },
     { url: abs(CANONICAL.trigonometria), lastModified: '2026-10-30', priority: 0.7 },
+    { url: abs(CANONICAL.polinomicas), lastModified: '2026-11-27', priority: 0.7 },
+    { url: abs(CANONICAL.limites), lastModified: '2026-11-27', priority: 0.7 },
+    { url: abs(CANONICAL.continuidad), lastModified: '2026-11-27', priority: 0.7 },
   ];
 }
