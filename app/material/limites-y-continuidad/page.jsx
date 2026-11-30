@@ -14,7 +14,7 @@ import DataExerciseCard from '@/components/material/DataExerciseCard';
 
 const TITLE = 'Límites y continuidad: teoría y ejercicios con respuestas';
 const DESCRIPTION =
-  'Límites laterales, indeterminación 0/0, límites infinitos, asíntotas y continuidad: teoría y 6 ejercicios con respuestas, gráficos y resolución paso a paso.';
+  `Límites laterales, indeterminación 0/0, límites infinitos, asíntotas y continuidad: teoría y ${TOTAL_EXERCISES} ejercicios con respuestas, gráficos y resolución paso a paso.`;
 const PATH = CANONICAL.limites;
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, type: 'article' });

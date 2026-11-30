@@ -16,8 +16,9 @@ import { Row, SignSets, InverseAnalysis } from '@/components/material/Analysis';
 const tex = String.raw;
 
 const TITLE = 'Funciones exponenciales y logarítmicas: ejercicios resueltos';
+const TOTAL_EXERCISES = 26;
 const DESCRIPTION =
-  '26 ejercicios resueltos paso a paso de funciones exponenciales, logarítmicas e inversas: dominio, imagen, asíntotas, signos y gráficos.';
+  `${TOTAL_EXERCISES} ejercicios resueltos paso a paso de funciones exponenciales, logarítmicas e inversas: dominio, imagen, asíntotas, signos y gráficos.`;
 const PATH = CANONICAL.funciones; // canonical actual (.html): no se pierde lo ya indexado
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, type: 'article' });
@@ -51,7 +52,6 @@ const NAV = [
   { href: '#propuestos', label: 'Extra' },
 ];
 
-const TOTAL_EXERCISES = 26;
 const CONSIGNA_EXP = tex`Hallar: \(\text{Dom}, \text{Im}, \text{AH}, f(0), C^0, C^+, C^-, C\uparrow, C\downarrow\) y gráfica.`;
 const CONSIGNA_LOG = tex`Hallar: \(\text{Dom}, \text{Im}, \text{AV}, f(0), C^0, C^+, C^-, C\uparrow, C\downarrow\) y gráfica.`;
 const GRID = 'm-0 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3';

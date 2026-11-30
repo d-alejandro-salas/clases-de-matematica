@@ -16,6 +16,9 @@ const html = (__html) => ({ __html });
 /** Server Component: enunciado y resolución viven en lib/material/trigonometria-data.js. */
 export default function TrigExerciseCard({ n }) {
   const ex = EXERCISES[n];
+  if (!ex) {
+    throw new Error(`Falta definir el ejercicio "${n}" en EXERCISES (lib/material/trigonometria-data.js).`);
+  }
   const t = TONES[ex.tone];
   const Heading = `h${ex.h}`;
 

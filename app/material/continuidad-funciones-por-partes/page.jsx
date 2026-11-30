@@ -14,7 +14,7 @@ import DataExerciseCard from '@/components/material/DataExerciseCard';
 
 const TITLE = 'Continuidad de funciones por partes: ejercicios resueltos';
 const DESCRIPTION =
-  '14 ejercicios resueltos de continuidad de funciones por partes: clasificación de discontinuidades (evitable, de salto, esencial), gráficos y cálculo de parámetros a y b.';
+  `${TOTAL_EXERCISES} ejercicios resueltos de continuidad de funciones por partes: clasificación de discontinuidades (evitable, de salto, esencial), gráficos y cálculo de parámetros a y b.`;
 const PATH = CANONICAL.continuidad;
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, type: 'article' });
