@@ -89,7 +89,200 @@ export default function FuncionesExpLogPage() {
                 <ExerciseChart id="exp1" />
               </ExerciseCard>
 
-              {/* ▸ Ejercicios #2 a #14: copiar el bloque anterior cambiando id, n, tag, textos y chartId (ver lib/material/charts.js) */}
+              <ExerciseCard
+                id="ex2" n={2} tone="blue" tag="Pág. 2 (Izq)"
+                title={tex`\( f(x) = 2^x - 8 \)`}
+                consigna={CONSIGNA_EXP}
+                description="Traslación vertical hacia abajo de 8 unidades."
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-8, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -8\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = 2^0 - 8 = -7\)`}</Row>
+                <Row label={tex`Cero (\(f(x)=0\))`}>{tex`\(2^x = 8 \implies 2^x = 2^3 \implies x = 3\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{3\}\)`, tex`\(C^+ = (3, +\infty)\)`, tex`\(C^- = (-\infty, 3)\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp2" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex3" n={3} tone="blue" tag="Pág. 2 (Der)"
+                title={tex`\( f(x) = 2^x + 1 \)`}
+                consigna={CONSIGNA_EXP}
+                description="Curva enteramente positiva por encima de su asíntota horizontal."
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((1, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = 1\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = 2^0 + 1 = 2\)`}</Row>
+                <Row label="Cero">{tex`\(2^x = -1 \implies\) Imposible en \(\mathbb{R}\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \emptyset\)`, tex`\(C^+ = \mathbb{R}\)`, tex`\(C^- = \emptyset\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp3" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex4" n={4} tone="blue" tag="Pág. 3 (Izq)"
+                title={tex`\( f(x) = 3^x - 9 \)`}
+                consigna={CONSIGNA_EXP}
+                description="Exponencial en base 3 con raíz entera resuelta por igualación de bases."
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-9, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -9\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = 3^0 - 9 = -8\)`}</Row>
+                <Row label="Cero">{tex`\(3^x = 9 \implies 3^x = 3^2 \implies x = 2\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{2\}\)`, tex`\(C^+ = (2, +\infty)\)`, tex`\(C^- = (-\infty, 2)\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp4" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex5" n={5} tone="blue" tag="Pág. 3 (Inf)"
+                title={tex`\( f(x) = 4^x - 1 \)`}
+                consigna={CONSIGNA_EXP}
+                description={tex`Interseca a los dos ejes coordenados exactamente en el punto \((0,0)\).`}
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-1, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -1\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = 4^0 - 1 = 0\)`}</Row>
+                <Row label="Cero">{tex`\(4^x = 1 \implies x = 0\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{0\}\)`, tex`\(C^+ = (0, +\infty)\)`, tex`\(C^- = (-\infty, 0)\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp5" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex6" n={6} tone="blue" tag="Pág. 3 (Der)"
+                title={tex`\( f(x) = 3^{x-1} - 9 \)`}
+                consigna={CONSIGNA_EXP}
+                description="Desplazamiento horizontal unitario a la derecha y 9 unidades hacia abajo."
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-9, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -9\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = 3^{-1} - 9 = \frac{1}{3} - 9 = -\frac{26}{3} \approx -8{,}67\)`}</Row>
+                <Row label="Cero">{tex`\(3^{x-1} = 9 \implies 3^{x-1} = 3^2 \implies x-1=2 \implies x = 3\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{3\}\)`, tex`\(C^+ = (3, +\infty)\)`, tex`\(C^- = (-\infty, 3)\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp6" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex7" n={7} tone="blue" tag="Pág. 4"
+                title={tex`\( f(x) = 2^{x+5} - 8 \)`}
+                consigna={CONSIGNA_EXP}
+                description="Desplazamiento horizontal de 5 unidades a la izquierda."
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-8, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -8\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = 2^5 - 8 = 32 - 8 = 24\)`}</Row>
+                <Row label="Cero">{tex`\(2^{x+5} = 8 \implies x+5 = 3 \implies x = -2\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{-2\}\)`, tex`\(C^+ = (-2, +\infty)\)`, tex`\(C^- = (-\infty, -2)\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp7" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex8" n={8} tone="blue" tag="Pág. 5 (Izq)"
+                title={tex`\( f(x) = -3^{x+2} + 5 \)`}
+                consigna={CONSIGNA_EXP}
+                description="Inversión vertical con uso de logaritmos para despejar la raíz."
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-\infty, 5)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = 5\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = -3^2 + 5 = -9 + 5 = -4\)`}</Row>
+                <Row label="Cero">{tex`\(3^{x+2} = 5 \implies x = \frac{\log 5}{\log 3} - 2 \approx -0{,}53\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{-0{,}53\}\)`, tex`\(C^+ = (-\infty; -0{,}53)\)`, tex`\(C^- = (-0{,}53; +\infty)\)`, tex`\(C\downarrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp8" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex9" n={9} tone="blue" tag="Pág. 5 (Der)"
+                title={tex`\( f(x) = -2^{x-1} + 3 \)`}
+                consigna={CONSIGNA_EXP}
+                description={tex`Reflejo en el eje X con cota superior dada por la asíntota \(y=3\).`}
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-\infty, 3)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = 3\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = -2^{-1} + 3 = -0{,}5 + 3 = 2{,}5\)`}</Row>
+                <Row label="Cero">{tex`\(2^{x-1} = 3 \implies x = \frac{\log 3}{\log 2} + 1 \approx 2{,}58\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{2{,}58\}\)`, tex`\(C^+ = (-\infty; 2{,}58)\)`, tex`\(C^- = (2{,}58; +\infty)\)`, tex`\(C\downarrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp9" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex10" n={10} tone="blue" tag="Pág. 6 (Izq)"
+                title={tex`\( f(x) = -4^{x+1} - 3 \)`}
+                consigna={CONSIGNA_EXP}
+                description={tex`Curva confinada por debajo de \(y = -3\), estrictamente decreciente.`}
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-\infty, -3)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -3\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = -4^1 - 3 = -7\)`}</Row>
+                <Row label="Cero">{tex`\(-4^{x+1} = 3 \implies 4^{x+1} = -3 \implies\) Imposible en \(\mathbb{R}\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \emptyset\)`, tex`\(C^+ = \emptyset\)`, tex`\(C^- = \mathbb{R}\)`, tex`\(C\downarrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp10" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex11" n={11} tone="blue" tag="Pág. 7 (Izq)"
+                title={tex`\( f(x) = \left(\frac{1}{2}\right)^{x-3} - 1 \)`}
+                consigna={CONSIGNA_EXP}
+                description={tex`Base \(0 < b < 1\), con comportamiento decreciente regular.`}
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-1, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -1\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = (1/2)^{-3} - 1 = 8 - 1 = 7\)`}</Row>
+                <Row label="Cero">{tex`\((1/2)^{x-3} = 1 \implies x-3 = 0 \implies x = 3\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{3\}\)`, tex`\(C^+ = (-\infty, 3)\)`, tex`\(C^- = (3, +\infty)\)`, tex`\(C\downarrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp11" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex12" n={12} tone="blue" tag="Pág. 7 (Der)"
+                title={tex`\( f(x) = \left(\frac{1}{2}\right)^{x+5} + 2 \)`}
+                consigna={CONSIGNA_EXP}
+                description={tex`Curva decreciente con asíntota en \(y = 2\), sin ceros reales.`}
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((2, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = 2\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = (1/2)^5 + 2 = \frac{1}{32} + 2 = 2{,}03125\)`}</Row>
+                <Row label="Cero">{tex`\((1/2)^{x+5} = -2 \implies\) Imposible en \(\mathbb{R}\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \emptyset\)`, tex`\(C^+ = \mathbb{R}\)`, tex`\(C^- = \emptyset\)`, tex`\(C\downarrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp12" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex13" n={13} tone="blue" tag="Pág. 8 (Izq)"
+                title={tex`\( f(x) = -\left(\frac{1}{3}\right)^x - 4 \)`}
+                consigna={CONSIGNA_EXP}
+                description="Concurrencia de base fraccionaria y signo negativo: resulta creciente."
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-\infty, -4)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -4\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = -1 - 4 = -5\)`}</Row>
+                <Row label="Cero">{tex`\(-\left(\frac{1}{3}\right)^x = 4 \implies\) Imposible en \(\mathbb{R}\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \emptyset\)`, tex`\(C^+ = \emptyset\)`, tex`\(C^- = \mathbb{R}\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp13" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex14" n={14} tone="blue" tag="Pág. 8 (Der)"
+                title={tex`\( f(x) = \left(\frac{3}{2}\right)^x - 2 \)`}
+                consigna={CONSIGNA_EXP}
+                description={tex`Al ser \(b = 1{,}5 > 1\), la curva exponencial es creciente.`}
+              >
+                <Row label="Dominio">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Imagen">{tex`\((-2, +\infty)\)`}</Row>
+                <Row label="Asíntota Horizontal">{tex`\(y = -2\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = 1 - 2 = -1\)`}</Row>
+                <Row label="Cero">{tex`\((1{,}5)^x = 2 \implies x = \frac{\log 2}{\log 1{,}5} \approx 1{,}71\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{1{,}71\}\)`, tex`\(C^+ = (1{,}71; +\infty)\)`, tex`\(C^- = (-\infty; 1{,}71)\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
+                <ExerciseChart id="exp14" />
+              </ExerciseCard>
             </ol>
           </section>
 
@@ -112,7 +305,110 @@ export default function FuncionesExpLogPage() {
                 <ExerciseChart id="log1" />
               </ExerciseCard>
 
-              {/* ▸ Ejercicios #16 a #22 */}
+              <ExerciseCard
+                id="ex16" n={16} tone="indigo" tag="Pág. 10"
+                title={tex`\( f(x) = \log_2(x-5) + 3 \)`}
+                consigna={CONSIGNA_LOG}
+                description={tex`Desplazamiento horizontal a \(x=5\) y traslación vertical de 3 unidades.`}
+              >
+                <Row label="Dominio">{tex`\(x - 5 > 0 \implies (5, +\infty)\)`}</Row>
+                <Row label="Imagen">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Asíntota Vertical">{tex`\(x = 5\)`}</Row>
+                <Row label="Ordenada al origen">{tex`No existe (\(0 \notin \text{Dom}\))`}</Row>
+                <Row label="Cero">{tex`\(\log_2(x-5) = -3 \implies x - 5 = 2^{-3} \implies x = \frac{41}{8} = 5{,}125\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{5{,}125\}\)`, tex`\(C^+ = (5{,}125; +\infty)\)`, tex`\(C^- = (5; 5{,}125)\)`, tex`\(C\uparrow = (5, +\infty)\)`]} />
+                <ExerciseChart id="log2" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex17" n={17} tone="indigo" tag="Pág. 11 (Izq)"
+                title={tex`\( f(x) = \log_3(x+2) \)`}
+                consigna={CONSIGNA_LOG}
+                description="Con corte en ambos ejes y traslación horizontal a la izquierda."
+              >
+                <Row label="Dominio">{tex`\(x + 2 > 0 \implies (-2, +\infty)\)`}</Row>
+                <Row label="Imagen">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Asíntota Vertical">{tex`\(x = -2\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = \log_3(2) \approx 0{,}63\)`}</Row>
+                <Row label="Cero">{tex`\(x + 2 = 3^0 = 1 \implies x = -1\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{-1\}\)`, tex`\(C^+ = (-1, +\infty)\)`, tex`\(C^- = (-2, -1)\)`, tex`\(C\uparrow = (-2, +\infty)\)`]} />
+                <ExerciseChart id="log3" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex18" n={18} tone="indigo" tag="Pág. 11 (Der)"
+                title={tex`\( f(x) = \log_{1/3}(x+2) \)`}
+                consigna={CONSIGNA_LOG}
+                description="Base fraccionaria que convierte la curva en estrictamente decreciente."
+              >
+                <Row label="Dominio">{tex`\(x > -2 \implies (-2, +\infty)\)`}</Row>
+                <Row label="Imagen">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Asíntota Vertical">{tex`\(x = -2\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = \log_{1/3}(2) \approx -0{,}63\)`}</Row>
+                <Row label="Cero">{tex`\(x + 2 = (1/3)^0 = 1 \implies x = -1\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{-1\}\)`, tex`\(C^+ = (-2, -1)\)`, tex`\(C^- = (-1, +\infty)\)`, tex`\(C\downarrow = (-2, +\infty)\)`]} />
+                <ExerciseChart id="log4" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex19" n={19} tone="indigo" tag="Pág. 12 (Izq)"
+                title={tex`\( f(x) = \log_2(5-x) \)`}
+                consigna={CONSIGNA_LOG}
+                description={tex`El signo negativo en \(x\) orienta el dominio hacia \(-\infty\).`}
+              >
+                <Row label="Dominio">{tex`\(5 - x > 0 \implies x < 5 \implies (-\infty, 5)\)`}</Row>
+                <Row label="Imagen">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Asíntota Vertical">{tex`\(x = 5\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = \log_2(5) \approx 2{,}32\)`}</Row>
+                <Row label="Cero">{tex`\(5 - x = 2^0 = 1 \implies x = 4\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{4\}\)`, tex`\(C^+ = (-\infty, 4)\)`, tex`\(C^- = (4, 5)\)`, tex`\(C\downarrow = (-\infty, 5)\)`]} />
+                <ExerciseChart id="log5" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex20" n={20} tone="indigo" tag="Pág. 12 (Der)"
+                title={tex`\( f(x) = \log_{1/2}(3-x) \)`}
+                consigna={CONSIGNA_LOG}
+                description="Base fraccionaria con argumento negativo: resulta creciente."
+              >
+                <Row label="Dominio">{tex`\(3 - x > 0 \implies x < 3 \implies (-\infty, 3)\)`}</Row>
+                <Row label="Imagen">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Asíntota Vertical">{tex`\(x = 3\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = \log_{1/2}(3) \approx -1{,}58\)`}</Row>
+                <Row label="Cero">{tex`\(3 - x = (1/2)^0 = 1 \implies x = 2\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{2\}\)`, tex`\(C^+ = (2, 3)\)`, tex`\(C^- = (-\infty, 2)\)`, tex`\(C\uparrow = (-\infty, 3)\)`]} />
+                <ExerciseChart id="log6" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex21" n={21} tone="indigo" tag="Pág. 13 (Izq)"
+                title={tex`\( f(x) = \log_{2/3}(4-x) + 2 \)`}
+                consigna={CONSIGNA_LOG}
+                description="Transformación compuesta con desplazamiento vertical."
+              >
+                <Row label="Dominio">{tex`\(4 - x > 0 \implies (-\infty, 4)\)`}</Row>
+                <Row label="Imagen">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Asíntota Vertical">{tex`\(x = 4\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = \frac{\ln 4}{\ln(2/3)} + 2 \approx -1{,}42\)`}</Row>
+                <Row label="Cero">{tex`\(\log_{2/3}(4-x) = -2 \implies 4-x = (2/3)^{-2} = \frac{9}{4} \implies x = 1{,}75\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{1{,}75\}\)`, tex`\(C^+ = (1{,}75; 4)\)`, tex`\(C^- = (-\infty; 1{,}75)\)`, tex`\(C\uparrow = (-\infty, 4)\)`]} />
+                <ExerciseChart id="log7" />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex22" n={22} tone="indigo" tag="Pág. 13 (Der)"
+                title={tex`\( f(x) = \log_4(x+1) - 3 \)`}
+                consigna={CONSIGNA_LOG}
+                description={tex`Cero alejado de gran magnitud debido a la potencia \(4^3 = 64\).`}
+              >
+                <Row label="Dominio">{tex`\(x + 1 > 0 \implies (-1, +\infty)\)`}</Row>
+                <Row label="Imagen">{tex`\(\mathbb{R}\)`}</Row>
+                <Row label="Asíntota Vertical">{tex`\(x = -1\)`}</Row>
+                <Row label="Ordenada al origen">{tex`\(f(0) = \log_4(1) - 3 = 0 - 3 = -3\)`}</Row>
+                <Row label="Cero">{tex`\(\log_4(x+1) = 3 \implies x + 1 = 4^3 = 64 \implies x = 63\)`}</Row>
+                <SignSets items={[tex`\(C^0 = \{63\}\)`, tex`\(C^+ = (63, +\infty)\)`, tex`\(C^- = (-1, 63)\)`, tex`\(C\uparrow = (-1, +\infty)\)`]} />
+                <ExerciseChart id="log8" />
+              </ExerciseCard>
             </ol>
           </section>
 
@@ -159,7 +455,42 @@ export default function FuncionesExpLogPage() {
                 />
               </ExerciseCard>
 
-              {/* ▸ Ejercicio #24 (chartId="inv2") */}
+              <ExerciseCard
+                id="ex24" n={24} tone="emerald" variant="wide"
+                tag="Caso de Estudio 2 (Página 16)"
+                title={tex`\( f(x) = \left(\frac{1}{3}\right)^{x+2} - 4 \iff f^{-1}(x) = \log_{1/3}(x+4) - 2 \)`}
+              >
+                <InverseAnalysis
+                  direct={{
+                    title: tex`Función Directa: \(f(x) = (1/3)^{x+2} - 4\)`,
+                    rows: [
+                      ['Dominio', tex`\(\mathbb{R}\)`],
+                      ['Imagen', tex`\((-4, +\infty)\)`],
+                      ['Asíntota Horizontal', tex`\(y = -4\)`],
+                      ['Intersección Eje Y', tex`\(f(0) = \frac{1}{9} - 4 = -\frac{35}{9} \approx -3{,}89\)`],
+                      ['Cero', tex`\((1/3)^{x+2} = 4 \implies x = \frac{\log 4}{\log(1/3)} - 2 \approx -3{,}26\)`],
+                    ],
+                  }}
+                  inverse={{
+                    title: tex`Función Inversa: \(f^{-1}(x) = \log_{1/3}(x+4) - 2\)`,
+                    rows: [
+                      ['Dominio', tex`\((-4, +\infty)\)`],
+                      ['Imagen', tex`\(\mathbb{R}\)`],
+                      ['Asíntota Vertical', tex`\(x = -4\)`],
+                      ['Intersección Eje Y', tex`\(f^{-1}(0) = \log_{1/3}(4) - 2 \approx -3{,}26\)`],
+                      ['Cero', tex`\(\log_{1/3}(x+4) = 2 \implies x+4 = 1/9 \implies x = -3{,}89\)`],
+                    ],
+                  }}
+                  steps={[
+                    tex`Escribir con variables intercambiadas: \( x = \left(\frac{1}{3}\right)^{y+2} - 4 \)`,
+                    tex`Aislar término exponencial: \( x + 4 = \left(\frac{1}{3}\right)^{y+2} \)`,
+                    tex`Aplicar logaritmo base 1/3: \( \log_{1/3}(x+4) = y + 2 \)`,
+                    tex`Despeje de y: \( y = \log_{1/3}(x+4) - 2 \implies f^{-1}(x) = \log_{1/3}(x+4) - 2 \)`,
+                  ]}
+                  chartId="inv2"
+                  chartCaption={tex`Gráfica Dual y Simetría axial respecto a la recta identidad \(y = x\):`}
+                />
+              </ExerciseCard>
             </ol>
           </section>
 
@@ -167,7 +498,35 @@ export default function FuncionesExpLogPage() {
           <section id="propuestos" className="space-y-6">
             <SectionHeading badge="Sección IV" tone="slate">Consolidación Práctica y Ecuaciones</SectionHeading>
             <ol start={25} className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
-              {/* ▸ Ejercicios #25 y #26 (tone="slate"; no tienen gráfico) */}
+              <ExerciseCard
+                id="ex25" n={25} tone="slate" tag="Problema Adicional 1"
+                title={tex`Análisis con Base Neperiana (\(e\))`}
+                description={tex`Determina analíticamente el dominio, imagen, asíntota horizontal y la función inversa de \( g(x) = e^{x-1} - 2 \).`}
+                summary="Ver Solución Paso a Paso"
+              >
+                <div className="space-y-1 font-mono">
+                  <p>{tex`• \(\text{Dom}(g) = \mathbb{R}\)`}</p>
+                  <p>{tex`• \(\text{Im}(g) = (-2, +\infty)\)`}</p>
+                  <p>{tex`• Asíntota Horizontal: \(y = -2\)`}</p>
+                  <p>{tex`• Despeje: \(x = e^{y-1} - 2 \implies x+2 = e^{y-1} \implies \ln(x+2) = y - 1\)`}</p>
+                  <p className="font-bold text-emerald-700">{tex`• Inversa: \(g^{-1}(x) = \ln(x+2) + 1\)`}</p>
+                </div>
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex26" n={26} tone="slate" tag="Problema Adicional 2"
+                title="Ecuación con Propiedad de Producto"
+                description={tex`Resuelve para \(x \in \mathbb{R}\): \( \log_2(x) + \log_2(x-2) = 3 \).`}
+                summary="Ver Solución Paso a Paso"
+              >
+                <div className="space-y-1 font-mono">
+                  <p>{tex`• Restricción de dominio: \(x > 0 \land x-2 > 0 \implies x > 2\)`}</p>
+                  <p>{tex`• Producto: \(\log_2(x(x-2)) = 3 \implies x^2 - 2x = 2^3 = 8\)`}</p>
+                  <p>{tex`• Cuadrática: \(x^2 - 2x - 8 = 0 \implies (x-4)(x+2) = 0\)`}</p>
+                  <p>{tex`• Descarte: \(x = -2\) no pertenece al dominio del logaritmo.`}</p>
+                  <p className="font-bold text-emerald-700">{tex`• Solución única: \(x = 4\)`}</p>
+                </div>
+              </ExerciseCard>
             </ol>
           </section>
         </main>
