@@ -11,12 +11,13 @@ import SectionHeading from '@/components/material/SectionHeading';
 import TheorySection from '@/components/material/TheorySection';
 import ExerciseCard from '@/components/material/ExerciseCard';
 import ExerciseChart from '@/components/material/ExerciseChart';
+import LogAside from '@/components/material/LogAside';
 import { Row, SignSets, InverseAnalysis } from '@/components/material/Analysis';
 
 const tex = String.raw;
 
 const TITLE = 'Funciones exponenciales y logarítmicas: ejercicios resueltos';
-const TOTAL_EXERCISES = 26;
+const TOTAL_EXERCISES = 28;
 const DESCRIPTION =
   `${TOTAL_EXERCISES} ejercicios resueltos paso a paso de funciones exponenciales, logarítmicas e inversas: dominio, imagen, asíntotas, signos y gráficos.`;
 const PATH = CANONICAL.funciones; // canonical actual (.html): no se pierde lo ya indexado
@@ -54,7 +55,7 @@ const NAV = [
 
 const CONSIGNA_EXP = tex`Hallar: \(\text{Dom}, \text{Im}, \text{AH}, f(0), C^0, C^+, C^-, C\uparrow, C\downarrow\) y gráfica.`;
 const CONSIGNA_LOG = tex`Hallar: \(\text{Dom}, \text{Im}, \text{AV}, f(0), C^0, C^+, C^-, C\uparrow, C\downarrow\) y gráfica.`;
-const GRID = 'm-0 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3';
+const GRID = 'm-0 grid list-none gap-6 p-0 md:grid-cols-2';
 
 export default function FuncionesExpLogPage() {
   return (
@@ -67,8 +68,12 @@ export default function FuncionesExpLogPage() {
         <ConsignaAside />
         <MaterialHeader eyebrow="Análisis Matemático • Unidad III" title="Funciones exponenciales, logarítmicas e inversas: ejercicios resueltos" nav={NAV} />
 
-        <main className="mx-auto max-w-7xl space-y-16 px-6 py-10">
-          <TheorySection />
+        <main className="mx-auto max-w-7xl px-6 py-10">
+       <div className="flex flex-col items-start gap-6 lg:flex-row">
+         <LogAside />
+
+         <div className="min-w-0 flex-1 space-y-16 lg:order-1">
+            <TheorySection />
 
           {/* ───────── SECCIÓN I · EXPONENCIALES (#1 a #14) ───────── */}
           <section id="exponenciales" className="space-y-6">
@@ -528,7 +533,94 @@ export default function FuncionesExpLogPage() {
                 </div>
               </ExerciseCard>
             </ol>
-          </section>
+          
+            <h3 className="mb-0 pt-4 border-l-4 border-slate-700 pl-3 text-lg font-bold tracking-normal text-slate-900">
+              Modelo de evaluación (análisis completo e inversa)
+            </h3>
+            <ol start={27} className="m-0 list-none space-y-8 p-0">
+              <ExerciseCard
+                id="ex27" n={27} tone="emerald" variant="wide"
+                tag="Evaluación · Punto 1"
+                title={tex`\( f(x) = \log_2(x+5) \iff f^{-1}(x) = 2^x - 5 \)`}
+              >
+                <InverseAnalysis
+                  direct={{
+                    title: tex`Función Directa: \(f(x) = \log_2(x+5)\)`,
+                    rows: [
+                      ['Dominio', tex`\(x + 5 > 0 \implies (-5, +\infty)\)`],
+                      ['Imagen', tex`\(\mathbb{R}\)`],
+                      ['Asíntota Vertical', tex`\(x = -5\)`],
+                      ['Intersección Eje Y', tex`\(f(0) = \log_2(5) \approx 2{,}32 \implies (0;\, 2{,}32)\)`],
+                      ['Intersección Eje X (Cero)', tex`\(\log_2(x+5)=0 \implies x+5=2^0=1 \implies x=-4 \implies (-4;\, 0)\)`],
+                      ['Positividad y Negatividad', tex`\(C^0 = \{-4\} \mid C^+ = (-4, +\infty) \mid C^- = (-5, -4)\)`],
+                      ['Crecimiento / Decrecimiento', tex`\(C\uparrow = (-5, +\infty) \mid C\downarrow = \emptyset\)`],
+                    ],
+                  }}
+                  inverse={{
+                    title: tex`Función Inversa: \(f^{-1}(x) = 2^x - 5\)`,
+                    rows: [
+                      ['Dominio', tex`\(\mathbb{R}\)`, '= Imagen de f'],
+                      ['Imagen', tex`\((-5, +\infty)\)`, '= Dominio de f'],
+                      ['Asíntota Horizontal', tex`\(y = -5\)`, '= AV reflejada'],
+                      ['Intersección Eje Y', tex`\(f^{-1}(0) = 2^0 - 5 = -4 \implies (0;\, -4)\)`, '= Cero reflejado'],
+                      ['Intersección Eje X (Cero)', tex`\(2^x - 5 = 0 \implies x = \log_2(5) \approx 2{,}32 \implies (2{,}32;\, 0)\)`, '= Ord. origen reflejada'],
+                      ['Positividad y Negatividad', tex`\(C^0 = \{\log_2 5\} \mid C^+ = (\log_2 5, +\infty) \mid C^- = (-\infty, \log_2 5)\)`],
+                      ['Crecimiento / Decrecimiento', tex`\(C\uparrow = \mathbb{R} \mid C\downarrow = \emptyset\)`],
+                    ],
+                  }}
+                  steps={[
+                    tex`Escribir con variables intercambiadas: \( x = \log_2(y + 5) \)`,
+                    tex`Aplicar definición de logaritmo: \( 2^x = y + 5 \)`,
+                    tex`Despeje de y: \( y = 2^x - 5 \implies f^{-1}(x) = 2^x - 5 \)`,
+                  ]}
+                  chartId="inv3"
+                  chartCaption={tex`Gráfica Dual y Simetría axial respecto a la recta identidad \(y = x\):`}
+                />
+              </ExerciseCard>
+
+              <ExerciseCard
+                id="ex28" n={28} tone="emerald" variant="wide"
+                tag="Evaluación · Punto 2"
+                title={tex`\( f(x) = 3^{x+1} - 9 \iff f^{-1}(x) = \log_3(x+9) - 1 \)`}
+              >
+                <InverseAnalysis
+                  direct={{
+                    title: tex`Función Directa: \(f(x) = 3^{x+1} - 9\)`,
+                    rows: [
+                      ['Dominio', tex`\(\mathbb{R}\)`],
+                      ['Imagen', tex`\((-9, +\infty)\)`],
+                      ['Asíntota Horizontal', tex`\(y = -9\)`],
+                      ['Intersección Eje Y', tex`\(f(0) = 3^{0+1} - 9 = 3 - 9 = -6 \implies (0;\, -6)\)`],
+                      ['Intersección Eje X (Cero)', tex`\(3^{x+1} = 9 = 3^2 \implies x + 1 = 2 \implies x = 1 \implies (1;\, 0)\)`],
+                      ['Positividad y Negatividad', tex`\(C^0 = \{1\} \mid C^+ = (1, +\infty) \mid C^- = (-\infty, 1)\)`],
+                      ['Crecimiento / Decrecimiento', tex`\(C\uparrow = \mathbb{R} \mid C\downarrow = \emptyset\)`],
+                    ],
+                  }}
+                  inverse={{
+                    title: tex`Función Inversa: \(f^{-1}(x) = \log_3(x+9) - 1\)`,
+                    rows: [
+                      ['Dominio', tex`\((-9, +\infty)\)`, '= Imagen de f'],
+                      ['Imagen', tex`\(\mathbb{R}\)`, '= Dominio de f'],
+                      ['Asíntota Vertical', tex`\(x = -9\)`, '= AH reflejada'],
+                      ['Intersección Eje Y', tex`\(f^{-1}(0) = \log_3(9) - 1 = 2 - 1 = 1 \implies (0;\, 1)\)`, '= Cero reflejado'],
+                      ['Intersección Eje X (Cero)', tex`\(\log_3(x+9) = 1 \implies x + 9 = 3 \implies x = -6 \implies (-6;\, 0)\)`, '= Ord. origen reflejada'],
+                      ['Positividad y Negatividad', tex`\(C^0 = \{-6\} \mid C^+ = (-6, +\infty) \mid C^- = (-9, -6)\)`],
+                      ['Crecimiento / Decrecimiento', tex`\(C\uparrow = (-9, +\infty) \mid C\downarrow = \emptyset\)`],
+                    ],
+                  }}
+                  steps={[
+                    tex`Escribir con variables intercambiadas: \( x = 3^{y+1} - 9 \)`,
+                    tex`Aislar término exponencial: \( x + 9 = 3^{y+1} \)`,
+                    tex`Aplicar logaritmo en base 3: \( \log_3(x + 9) = y + 1 \)`,
+                    tex`Despeje de y: \( y = \log_3(x + 9) - 1 \implies f^{-1}(x) = \log_3(x + 9) - 1 \)`,
+                  ]}
+                  chartId="inv4"
+                  chartCaption={tex`Gráfica Dual y Simetría axial respecto a la recta identidad \(y = x\):`}
+                />
+              </ExerciseCard>
+            </ol>
+          </section></div>
+       </div>
         </main>
 
         <MaterialFooter

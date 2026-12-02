@@ -13,7 +13,7 @@ const TOTALS = {
   '/material/trigonometria': TOTAL_TRIG,
   '/material/limites-y-continuidad': TOTAL_LIM,
   '/material/continuidad-funciones-por-partes': TOTAL_CONT,
-  '/material/funciones-exponenciales-logaritmicas': 26,
+  '/material/funciones-exponenciales-logaritmicas': 28,
 };
 
 export default function MaterialList() {
