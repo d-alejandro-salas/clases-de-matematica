@@ -47,12 +47,13 @@ export function ProgressProvider({ total, prefix = 'math_exercise_', children })
   }, [total, prefix]);
 
   const value = useMemo(() => ({
+    prefix,
     total,
     count: Object.values(done).filter(Boolean).length,
     isDone: (id) => !!done[id],
     toggle,
     reset,
-  }), [total, done, toggle, reset]);
+  }), [prefix, total, done, toggle, reset]);
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

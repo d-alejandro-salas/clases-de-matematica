@@ -1,8 +1,9 @@
 // components/material/ConsignaAside.jsx
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useProgress } from './ProgressProvider';
+import { useFloatingDrag, useTeacherMode } from './TeacherMode';
 
 const tex = String.raw;
 
@@ -17,21 +18,37 @@ const ITEMS = [
   ['text-rose-400', 'Gráfico', 'Trazado cartesiano cualitativo'],
 ];
 
-/** Widget flotante: consigna permanente + contador de progreso + reinicio. */
 export default function ConsignaAside() {
   const [open, setOpen] = useState(false);
   const { count, total, reset } = useProgress();
+  const { teacher } = useTeacherMode();
+  const asideRef = useRef(null);
+  const { pos, onPointerDown, onClickCapture } = useFloatingDrag({
+    storageKey: 'consigna_pos',
+    enabled: teacher,
+    ignoreInteractive: false,
+  });
+
+  const posStyle = teacher && pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined;
 
   return (
-    <aside className="fixed right-5 bottom-5 z-50 w-[calc(100vw-2.5rem)] max-w-xs overflow-hidden rounded-xl border-2 border-blue-500 bg-academic-900 text-white shadow-2xl transition-all duration-300 sm:w-80 print:hidden">
+    <aside
+      ref={asideRef}
+      style={posStyle}
+      onClickCapture={onClickCapture}
+      className="fixed right-5 bottom-5 z-50 w-[calc(100vw-2.5rem)] max-w-xs overflow-hidden rounded-xl border-2 border-blue-500 bg-academic-900 text-white shadow-2xl transition-shadow duration-300 sm:w-80 print:hidden"
+    >
       <button
         type="button"
+        onPointerDown={(e) => onPointerDown(e, asideRef.current)}
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full cursor-pointer items-center justify-between bg-blue-600 px-4 py-2.5 text-left select-none"
+        className={`flex w-full items-center justify-between bg-blue-600 px-4 py-2.5 text-left select-none ${
+          teacher ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+        }`}
       >
         <span className="flex items-center gap-2">
-          <span className="text-base">📋</span>
+          <span className="text-base">{teacher ? '⠿' : '📋'}</span>
           <span className="text-xs font-bold tracking-wider uppercase">Consigna Obligatoria</span>
         </span>
         <span className="flex items-center gap-2">
@@ -40,7 +57,6 @@ export default function ConsignaAside() {
         </span>
       </button>
 
-      {/* Siempre en el DOM (solo oculto) para que MathJax lo renderice al montar. */}
       <div className={`${open ? '' : 'hidden'} space-y-2.5 bg-slate-900/95 p-4 text-xs backdrop-blur-md`}>
         <div className="flex items-center justify-between border-b border-slate-700 pb-1">
           <p className="font-medium text-slate-300">Ítems de análisis por ejercicio:</p>

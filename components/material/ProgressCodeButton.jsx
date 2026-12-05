@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FaKey } from 'react-icons/fa';
 import { getProgressCode, importProgress } from '@/lib/material/progress-code';
+import { TEACHER_EVENT, isTeacherMode, resetTeacherLayouts, setTeacherMode } from '@/lib/material/teacher-mode';
 
 const TRIGGER = {
   header: 'flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs text-slate-300 transition hover:border-blue-500 hover:text-white print:hidden',
@@ -14,20 +15,27 @@ const TRIGGER = {
 const field = 'w-full resize-none rounded-lg border border-slate-700 bg-slate-950/60 p-3 font-mono text-xs break-all text-slate-100 placeholder:text-slate-500';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-/** Botón + diálogo para copiar el código de progreso y cargar el de otro dispositivo. */
 export default function ProgressCodeButton({ variant = 'header' }) {
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState('');
   const [count, setCount] = useState(0);
   const [text, setText] = useState('');
-  const [msg, setMsg] = useState(null); // { type: 'ok' | 'error', text }
+  const [msg, setMsg] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [teacher, setTeacher] = useState(false);
 
   const uid = useId();
   const triggerRef = useRef(null);
   const panelRef = useRef(null);
   const codeRef = useRef(null);
   const copyTimer = useRef(null);
+
+  useEffect(() => {
+    const sync = () => setTeacher(isTeacherMode());
+    sync();
+    window.addEventListener(TEACHER_EVENT, sync);
+    return () => window.removeEventListener(TEACHER_EVENT, sync);
+  }, []);
 
   const refreshCode = () => {
     const { code: c, count: n } = getProgressCode();
@@ -37,6 +45,7 @@ export default function ProgressCodeButton({ variant = 'header' }) {
 
   const openDialog = () => {
     refreshCode();
+    setTeacher(isTeacherMode());
     setText('');
     setMsg(null);
     setCopied(false);
@@ -48,7 +57,6 @@ export default function ProgressCodeButton({ variant = 'header' }) {
     triggerRef.current?.focus();
   }, []);
 
-  // Escape, bloqueo de scroll y foco inicial mientras el diálogo está abierto.
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === 'Escape' && close();
@@ -69,7 +77,6 @@ export default function ProgressCodeButton({ variant = 'header' }) {
     try {
       await navigator.clipboard.writeText(code);
     } catch {
-      // Fallback (http, navegadores viejos): seleccionar y copiar con execCommand.
       codeRef.current?.select();
       ok = document.execCommand('copy');
     }
@@ -83,6 +90,15 @@ export default function ProgressCodeButton({ variant = 'header' }) {
   const load = () => {
     const result = importProgress(text);
     if (!result.ok) return setMsg({ type: 'error', text: result.error });
+
+    if (result.teacher) {
+      setTeacher(true);
+      setText('');
+      return setMsg({
+        type: 'ok',
+        text: 'Modo docente activado. Ya podés arrastrar ventanas y enrocar paneles.',
+      });
+    }
 
     refreshCode();
     setText('');
@@ -182,6 +198,35 @@ export default function ProgressCodeButton({ variant = 'header' }) {
                   Cargar progreso
                 </button>
               </section>
+
+              {teacher && (
+                <section className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-4 text-xs">
+                  <span className="font-semibold text-amber-300">Modo docente activo</span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetTeacherLayouts();
+                        setMsg({ type: 'ok', text: 'Posiciones y orden restablecidos.' });
+                      }}
+                      className="rounded-lg border border-slate-600 px-3 py-1.5 text-slate-200 hover:bg-slate-800"
+                    >
+                      Restablecer diseño
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTeacherMode(false);
+                        setTeacher(false);
+                        setMsg({ type: 'ok', text: 'Modo docente desactivado.' });
+                      }}
+                      className="rounded-lg bg-rose-700 px-3 py-1.5 font-bold text-white hover:bg-rose-600"
+                    >
+                      Salir
+                    </button>
+                  </div>
+                </section>
+              )}
 
               {msg && (
                 <p

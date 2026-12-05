@@ -12,6 +12,7 @@ import TheorySection from '@/components/material/TheorySection';
 import ExerciseCard from '@/components/material/ExerciseCard';
 import ExerciseChart from '@/components/material/ExerciseChart';
 import LogAside from '@/components/material/LogAside';
+import { GuideWorkspace, SwappableList } from '@/components/material/TeacherMode';
 import { Row, SignSets, InverseAnalysis } from '@/components/material/Analysis';
 
 const tex = String.raw;
@@ -69,16 +70,13 @@ export default function FuncionesExpLogPage() {
         <MaterialHeader eyebrow="Análisis Matemático • Unidad III" title="Funciones exponenciales, logarítmicas e inversas: ejercicios resueltos" nav={NAV} />
 
         <main className="mx-auto max-w-7xl px-6 py-10">
-       <div className="flex flex-col items-start gap-6 lg:flex-row">
-         <LogAside />
-
-         <div className="min-w-0 flex-1 space-y-16 lg:order-1">
+       <GuideWorkspace id="exp" aside={<LogAside />}>
             <TheorySection />
 
           {/* ───────── SECCIÓN I · EXPONENCIALES (#1 a #14) ───────── */}
           <section id="exponenciales" className="space-y-6">
             <SectionHeading badge="Sección I" tone="blue">Funciones Exponenciales (Páginas 1 a 8)</SectionHeading>
-            <ol className={GRID}>
+            <SwappableList id="exp_1" className={GRID}>
               <ExerciseCard
                 id="ex1" n={1} tone="blue" tag="Pág. 1"
                 title={tex`\( f(x) = 2^x \)`}
@@ -288,13 +286,13 @@ export default function FuncionesExpLogPage() {
                 <SignSets items={[tex`\(C^0 = \{1{,}71\}\)`, tex`\(C^+ = (1{,}71; +\infty)\)`, tex`\(C^- = (-\infty; 1{,}71)\)`, tex`\(C\uparrow = \mathbb{R}\)`]} />
                 <ExerciseChart id="exp14" />
               </ExerciseCard>
-            </ol>
+            </SwappableList>
           </section>
 
           {/* ───────── SECCIÓN II · LOGARÍTMICAS (#15 a #22) ───────── */}
           <section id="logaritmicas" className="space-y-6">
             <SectionHeading badge="Sección II" tone="indigo">Funciones Logarítmicas (Páginas 9 a 13)</SectionHeading>
-            <ol start={15} className={GRID}>
+            <SwappableList id="exp_2" start={15} className={GRID}>
               <ExerciseCard
                 id="ex15" n={15} tone="indigo" tag="Pág. 9/10"
                 title={tex`\( f(x) = \log_2(x) \)`}
@@ -414,7 +412,7 @@ export default function FuncionesExpLogPage() {
                 <SignSets items={[tex`\(C^0 = \{63\}\)`, tex`\(C^+ = (63, +\infty)\)`, tex`\(C^- = (-1, 63)\)`, tex`\(C\uparrow = (-1, +\infty)\)`]} />
                 <ExerciseChart id="log8" />
               </ExerciseCard>
-            </ol>
+            </SwappableList>
           </section>
 
           {/* ───────── SECCIÓN III · INVERSAS (#23 y #24) ───────── */}
@@ -422,7 +420,7 @@ export default function FuncionesExpLogPage() {
             <SectionHeading badge="Sección III" tone="emerald">
               {tex`Inversión Analítica y Simetría (\(f \leftrightarrow f^{-1}\)) (Páginas 14 a 16)`}
             </SectionHeading>
-            <ol start={23} className="m-0 list-none space-y-8 p-0">
+            <SwappableList id="exp_3" start={23} className="m-0 list-none space-y-8 p-0">
               <ExerciseCard
                 id="ex23" n={23} tone="emerald" variant="wide"
                 tag="Caso de Estudio 1 (Páginas 14 y 15)"
@@ -496,13 +494,13 @@ export default function FuncionesExpLogPage() {
                   chartCaption={tex`Gráfica Dual y Simetría axial respecto a la recta identidad \(y = x\):`}
                 />
               </ExerciseCard>
-            </ol>
+            </SwappableList>
           </section>
 
           {/* ───────── SECCIÓN IV · EXTRA (#25 y #26) ───────── */}
           <section id="propuestos" className="space-y-6">
             <SectionHeading badge="Sección IV" tone="slate">Consolidación Práctica y Ecuaciones</SectionHeading>
-            <ol start={25} className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
+            <SwappableList id="exp_4" start={25} className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
               <ExerciseCard
                 id="ex25" n={25} tone="slate" tag="Problema Adicional 1"
                 title={tex`Análisis con Base Neperiana (\(e\))`}
@@ -532,12 +530,12 @@ export default function FuncionesExpLogPage() {
                   <p className="font-bold text-emerald-700">{tex`• Solución única: \(x = 4\)`}</p>
                 </div>
               </ExerciseCard>
-            </ol>
+            </SwappableList>
           
             <h3 className="mb-0 pt-4 border-l-4 border-slate-700 pl-3 text-lg font-bold tracking-normal text-slate-900">
               Modelo de evaluación (análisis completo e inversa)
             </h3>
-            <ol start={27} className="m-0 list-none space-y-8 p-0">
+            <SwappableList id="exp_5" start={27} className="m-0 list-none space-y-8 p-0">
               <ExerciseCard
                 id="ex27" n={27} tone="emerald" variant="wide"
                 tag="Evaluación · Punto 1"
@@ -618,9 +616,8 @@ export default function FuncionesExpLogPage() {
                   chartCaption={tex`Gráfica Dual y Simetría axial respecto a la recta identidad \(y = x\):`}
                 />
               </ExerciseCard>
-            </ol>
-          </section></div>
-       </div>
+            </SwappableList>
+          </section></GuideWorkspace>
         </main>
 
         <MaterialFooter

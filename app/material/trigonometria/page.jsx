@@ -12,6 +12,7 @@ import TrigTheory from '@/components/material/TrigTheory';
 import LevelGroup from '@/components/material/LevelGroup';
 import LevelTitle from '@/components/material/LevelTitle';
 import TrigExerciseCard from '@/components/material/TrigExerciseCard';
+import { GuideWorkspace } from '@/components/material/TeacherMode';
 
 const TITLE = 'Trigonometría: ejercicios con respuestas para autocorregirte';
 const DESCRIPTION =
@@ -47,8 +48,6 @@ const NAV = [
   { href: '#extra', label: 'Extra' },
 ];
 
-const Cards = ({ list }) => list.map((n) => <TrigExerciseCard key={n} n={n} />);
-
 export default function TrigonometriaPage() {
   return (
     // Mismo prefijo de localStorage que la versión original: el progreso guardado se conserva.
@@ -71,10 +70,7 @@ export default function TrigonometriaPage() {
             Resolvé cada ejercicio en tu carpeta. Las respuestas están ocultas: cuando termines, abrí <strong>«Ver respuesta y resolución»</strong> para comprobar tu resultado y revisar el procedimiento. Marcá como <em>Resuelto</em> los que ya te salieron; el progreso queda guardado en tu navegador.
           </p>
 
-          <div className="flex flex-col items-start gap-2 lg:flex-row">
-            <TrigAside />
-
-            <div className="min-w-0 flex-1 space-y-16 lg:order-1">
+          <GuideWorkspace id="trig" aside={<TrigAside />}>
               <TrigTheory />
 
               {LEVELS.map((l) => (
@@ -84,7 +80,7 @@ export default function TrigonometriaPage() {
                   exercises={l.exercises}
                   heading={<LevelTitle badge={l.badge} tone={l.tone}>{l.title}</LevelTitle>}
                 >
-                  <Cards list={l.exercises} />
+                  {l.exercises.map((n) => <TrigExerciseCard key={n} n={n} />)}
                 </LevelGroup>
               ))}
 
@@ -106,12 +102,11 @@ export default function TrigonometriaPage() {
                     exercises={l.exercises}
                     heading={<LevelTitle tone={l.tone}>{l.title}</LevelTitle>}
                   >
-                    <Cards list={l.exercises} />
+                    {l.exercises.map((n) => <TrigExerciseCard key={n} n={n} />)}
                   </LevelGroup>
                 ))}
               </section>
-            </div>
-          </div>
+            </GuideWorkspace>
         </main>
 
         <MaterialFooter

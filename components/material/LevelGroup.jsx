@@ -1,7 +1,9 @@
 // components/material/LevelGroup.jsx
 'use client';
 
+import { Children } from 'react';
 import { useProgress } from './ProgressProvider';
+import { useSwappableItems } from './TeacherMode';
 
 const sq = 'inline-flex size-[1.65rem] items-center justify-center rounded-[0.4rem] border-[1.5px] text-[0.68rem] font-bold no-underline transition hover:-translate-y-px';
 
@@ -42,30 +44,44 @@ const BARS =
 const COMPLETE =
   'before:opacity-100 after:opacity-100 bg-[linear-gradient(to_right,rgba(16,185,129,0.13),transparent_2.5rem,transparent_calc(100%_-_2.5rem),rgba(16,185,129,0.13))] print:bg-none';
 
-/**
- * Nivel con progreso: título + cuadraditos + contador + insignia, y la grilla de tarjetas (children).
- * Se marca como completo (barras verdes laterales) cuando todos sus ejercicios están resueltos.
- */
 export default function LevelGroup({ id, exercises, heading, as: Tag = 'section', variant = 'section', children }) {
-  const { isDone } = useProgress();
+  const { isDone, prefix } = useProgress();
+  const rawIds = exercises.map(String);
+  const childArr = Children.toArray(children);
+  const canSwap = childArr.length === rawIds.length;
+
+  const { ordered, listRef, handlers, teacher } = useSwappableItems({
+    storageKey: `lvl_${prefix}${id}`,
+    ids: rawIds,
+  });
+
+  const displayExercises = canSwap ? ordered.map(Number) : exercises;
+  const byId = Object.fromEntries(rawIds.map((k, i) => [k, childArr[i]]));
   const complete = exercises.length > 0 && exercises.every((n) => isDone(`ex${n}`));
+
   const head =
     variant === 'section' ? (
       <div className="border-b border-slate-300 pb-3">
         {heading}
-        <LevelProgress exercises={exercises} />
+        <LevelProgress exercises={displayExercises} />
       </div>
     ) : (
       <>
         {heading}
-        <LevelProgress exercises={exercises} />
+        <LevelProgress exercises={displayExercises} />
       </>
     );
 
   return (
     <Tag id={id} className={`${BARS} ${variant === 'section' ? 'space-y-6' : 'space-y-4'} ${complete ? COMPLETE : ''}`}>
       {head}
-      <ol className="m-0 flex list-none flex-wrap gap-6 p-0">{children}</ol>
+      <ol
+        ref={listRef}
+        className={`m-0 flex list-none flex-wrap gap-6 p-0 ${teacher && canSwap ? '[&>li]:cursor-grab' : ''}`}
+        {...(canSwap ? handlers : {})}
+      >
+        {canSwap ? ordered.map((k) => byId[k]) : children}
+      </ol>
     </Tag>
   );
 }
