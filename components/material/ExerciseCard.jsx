@@ -1,11 +1,11 @@
 // components/material/ExerciseCard.jsx
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useProgress } from './ProgressProvider';
 import { OpenedContext, useCardOpened } from './CardOpened';
+import FocusModal from './FocusModal';
 
-// Se re-exporta para que ExerciseChart siga importándolo desde aquí.
 export { useCardOpened };
 
 const TONES = {
@@ -14,6 +14,8 @@ const TONES = {
   slate:   { num: 'bg-slate-700',   tag: 'bg-blue-50 text-blue-600',       link: 'text-blue-600',    hover: 'hover:text-blue-600' },
   emerald: { num: 'bg-emerald-700', tag: 'text-emerald-800',               link: 'text-emerald-800', hover: 'hover:text-emerald-600' },
 };
+
+const FOCUS_IGNORE = 'button, a, summary, input, select, textarea, label, details[open] > div, .group\\/tip';
 
 export function CheckButton({ done, onClick }) {
   return (
@@ -33,29 +35,43 @@ export function CheckButton({ done, onClick }) {
   );
 }
 
-/**
- * Tarjeta de ejercicio con estado "resuelto" persistente.
- *  - variant="compact": cabecera + consigna en tooltip + <details> con `children` (análisis y gráfico).
- *  - variant="wide":    tarjeta ancha (inversas); `children` se muestran directamente.
- * `title`, `consigna` y `description` admiten LaTeX (\( ... \)).
- */
-export default function ExerciseCard({
-  id, n, tone = 'blue', variant = 'compact',
-  tag, title, description, consigna,
-  summary = 'Ver Análisis Completo y Gráfica',
-  children,
+function FocusBtn({ onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title="Enfocar este ejercicio"
+      aria-label="Enfocar ejercicio"
+      className="grid size-7 cursor-zoom-in place-items-center rounded-full border border-slate-300 bg-white text-xs font-bold text-slate-600 transition hover:border-blue-500 hover:text-blue-600 print:hidden"
+    >
+      ⤢
+    </button>
+  );
+}
+
+function ExerciseCardInner({
+  id, n, tone, variant, tag, title, description, consigna, summary, children, inModal, onFocus,
 }) {
   const { isDone, toggle } = useProgress();
   const [opened, setOpened] = useState(false);
   const done = isDone(id);
   const t = TONES[tone];
 
+  const handleClick = (e) => {
+    if (inModal) return;
+    if (e.target.closest(FOCUS_IGNORE)) return;
+    if (window.getSelection()?.toString()) return;
+    onFocus();
+  };
+
   if (variant === 'wide') {
+    const Tag = inModal ? 'div' : 'li';
     return (
       <OpenedContext.Provider value>
-        <li
-          id={`card_${id}`}
-          className={`space-y-4 rounded-xl border p-6 shadow-sm transition duration-200 ${
+        <Tag
+          id={inModal ? undefined : `card_${id}`}
+          onClick={handleClick}
+          className={inModal ? 'space-y-4' : `space-y-4 rounded-xl border p-6 shadow-sm transition duration-200 cursor-zoom-in hover:shadow-md ${
             done ? 'border-emerald-500 bg-green-50' : 'border-slate-300 bg-white'
           }`}
         >
@@ -64,34 +80,40 @@ export default function ExerciseCard({
               <span className={`rounded px-2.5 py-1 font-mono text-xs font-bold text-white ${t.num}`}>#{n}</span>
               <span className={`text-sm font-bold tracking-wide uppercase ${t.tag}`}>{tag}</span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-xs text-emerald-800">
                 {title}
               </span>
+              {!inModal && <FocusBtn onClick={onFocus} />}
               <CheckButton done={done} onClick={() => toggle(id)} />
             </div>
           </div>
           {children}
-        </li>
+        </Tag>
       </OpenedContext.Provider>
     );
   }
 
+  const Tag = inModal ? 'div' : 'li';
   return (
     <OpenedContext.Provider value={opened}>
-      <li
-        id={`card_${id}`}
-        className={`flex flex-col justify-between rounded-xl border p-5 shadow-sm transition duration-200 ${
+      <Tag
+        id={inModal ? undefined : `card_${id}`}
+        onClick={handleClick}
+        className={inModal ? 'flex flex-col justify-between' : `flex flex-col justify-between rounded-xl border p-5 shadow-sm transition duration-200 cursor-zoom-in hover:shadow-md ${
           done ? 'border-emerald-500 bg-green-50' : 'border-slate-200 bg-white'
         }`}
       >
         <div>
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className={`rounded px-2 py-0.5 font-mono text-xs font-bold text-white ${t.num}`}>#{n}</span>
               <span className={`rounded px-2 py-0.5 text-xs font-bold uppercase ${t.tag}`}>{tag}</span>
             </div>
-            <CheckButton done={done} onClick={() => toggle(id)} />
+            <div className="flex items-center gap-1.5">
+              {!inModal && <FocusBtn onClick={onFocus} />}
+              <CheckButton done={done} onClick={() => toggle(id)} />
+            </div>
           </div>
 
           <div className="flex items-start justify-between">
@@ -99,7 +121,7 @@ export default function ExerciseCard({
             {consigna && (
               <div className="group/tip relative" tabIndex={0}>
                 <span className={`cursor-help text-[10px] font-bold text-slate-400 ${t.hover}`}>ℹ️ Consigna</span>
-                <div className="invisible absolute top-5 right-0 z-30 w-56 rounded bg-slate-900 p-2.5 text-[10px] text-white opacity-0 shadow-xl transition-[opacity,visibility] duration-200 pointer-events-none group-hover/tip:visible group-hover/tip:opacity-100 group-focus-within/tip:visible group-focus-within/tip:opacity-100">
+                <div className="pointer-events-none invisible absolute top-5 right-0 z-30 w-56 rounded bg-slate-900 p-2.5 text-[10px] text-white opacity-0 shadow-xl transition-[opacity,visibility] duration-200 group-focus-within/tip:visible group-focus-within/tip:opacity-100 group-hover/tip:visible group-hover/tip:opacity-100">
                   {consigna}
                 </div>
               </div>
@@ -115,7 +137,35 @@ export default function ExerciseCard({
             <div className="mt-2 space-y-1.5 text-slate-700">{children}</div>
           </details>
         </div>
-      </li>
+      </Tag>
     </OpenedContext.Provider>
+  );
+}
+
+export default function ExerciseCard({
+  id, n, tone = 'blue', variant = 'compact',
+  tag, title, description, consigna,
+  summary = 'Ver Análisis Completo y Gráfica',
+  children,
+}) {
+  const { isDone } = useProgress();
+  const [focused, setFocused] = useState(false);
+  const openFocus = useCallback(() => setFocused(true), []);
+  const closeFocus = useCallback(() => setFocused(false), []);
+  const props = { id, n, tone, variant, tag, title, description, consigna, summary };
+
+  return (
+    <>
+      <ExerciseCardInner {...props} inModal={false} onFocus={openFocus}>
+        {children}
+      </ExerciseCardInner>
+      {focused && (
+        <FocusModal label={id} wide={variant === 'wide'} done={isDone(id)} onClose={closeFocus}>
+          <ExerciseCardInner {...props} inModal={true}>
+            {children}
+          </ExerciseCardInner>
+        </FocusModal>
+      )}
+    </>
   );
 }
