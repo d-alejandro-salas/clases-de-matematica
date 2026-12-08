@@ -1,6 +1,6 @@
 import { buildMetadata } from '@/lib/seo';
 import { EMAIL, GITHUB, LINKEDIN, PHONE, abs } from '@/lib/site';
-import { PRECIOS, fmt } from '@/lib/data';
+import { FAQ as FAQ_ITEMS, PRECIOS, fmt } from '@/lib/data';
 import JsonLd from '@/components/JsonLd';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
@@ -52,10 +52,20 @@ const jsonLd = {
   })),
 };
 
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
 export default function HomePage() {
   return (
     <>
       <JsonLd data={jsonLd} />
+      <JsonLd data={faqJsonLd} />
       <main id="inicio">
         <Hero />
         <Services />

@@ -5,12 +5,6 @@ const tex = String.raw;
 const card = 'min-w-0 flex-[1_1_18rem] space-y-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm';
 const h3 = 'mb-0 border-l-4 pl-3 text-lg font-bold tracking-normal text-slate-900';
 
-const NOTABLES = [
-  ['30°', tex`\(\tfrac{1}{2}\)`, tex`\(\tfrac{\sqrt{3}}{2}\)`, tex`\(\tfrac{\sqrt{3}}{3}\)`],
-  ['45°', tex`\(\tfrac{\sqrt{2}}{2}\)`, tex`\(\tfrac{\sqrt{2}}{2}\)`, '1'],
-  ['60°', tex`\(\tfrac{\sqrt{3}}{2}\)`, tex`\(\tfrac{1}{2}\)`, tex`\(\sqrt{3}\)`],
-];
-
 export default function TrigTheory() {
   return (
     <section id="teoria" className="scroll-mt-8 space-y-6">

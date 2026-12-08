@@ -42,7 +42,7 @@ const learningResource = {
 
 const NAV = [
   { href: '#teoria', label: 'Teoría' },
-  ...LEVELS.map((l) => ({ href: `#${l.id}`, label: 'Ejercicios' })),
+  ...LEVELS.map((l) => ({ href: `#${l.id}`, label: l.badge })),
 ];
 
 export default function LimitesPage() {

@@ -169,7 +169,7 @@ export default function TrigAside() {
   const floating = !!ws?.floating;
   const orderCls = ws?.side === 'left' ? 'lg:order-1' : 'lg:order-2';
   const asideCls = floating
-    ? "fixed z-40 w-[22rem] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-xl bg-slate-50/95 p-2 shadow-2xl backdrop-blur xl:w-[25rem] print:static print:max-h-none print:overflow-visible"
+    ? "fixed z-[45] w-[22rem] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-xl bg-slate-50/95 p-2 shadow-2xl backdrop-blur xl:w-[25rem] print:static print:max-h-none print:overflow-visible"
     : `z-30 w-full shrink-0 lg:sticky lg:bottom-4 ${orderCls} lg:max-h-[calc(100vh-2rem)] lg:w-[22rem] lg:self-end lg:overflow-y-auto xl:w-[25rem] print:static print:max-h-none print:overflow-visible`;
 
   return (

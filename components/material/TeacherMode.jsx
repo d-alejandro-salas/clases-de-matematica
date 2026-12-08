@@ -59,7 +59,7 @@ export function useSavedJson(key, fallback) {
   return [val, save, teacher];
 }
 
-const INTERACTIVE = 'button, a, summary, input, select, textarea, label';
+const INTERACTIVE = 'button, a, summary, input, select, textarea, label, details[open] > div';
 
 /** Arrastre libre tipo ventana de Windows (guarda { x, y } en localStorage). */
 export function useFloatingDrag({ storageKey, enabled, deltaMode = false, ignoreInteractive = true }) {

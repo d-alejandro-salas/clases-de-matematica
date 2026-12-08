@@ -12,7 +12,7 @@ import LevelTitle from '@/components/material/LevelTitle';
 import PolyExerciseCard from '@/components/material/PolyExerciseCard';
 
 const TITLE = 'Funciones Polinómicas: Ejercicios Resueltos';
-const DESCRIPTION = 'Ejercicios de funciones polinómicas: Gauss, Ruffini, Teorema del Resto, raíces, multiplicidad y gráficos aproximados.';
+const DESCRIPTION = `${TOTAL_EXERCISES} ejercicios resueltos de funciones polinómicas: Gauss, Ruffini, Teorema del Resto, raíces, multiplicidad y gráficos aproximados.`;
 const PATH = CANONICAL.polinomicas;
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, type: 'article' });
@@ -26,12 +26,24 @@ const breadcrumb = {
   ],
 };
 
+const learningResource = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: TITLE,
+  description: DESCRIPTION,
+  inLanguage: 'es-AR',
+  educationalLevel: 'Secundaria y CBC',
+  teaches: 'Funciones polinómicas: Teorema de Gauss, Ruffini, multiplicidad de raíces y Teorema del Resto',
+  isAccessibleForFree: true,
+  url: abs(PATH),
+};
 const NAV = LEVELS.map((l, i) => ({ href: `#${l.id}`, label: `Sección ${i + 1}` }));
 
 export default function PolinomicasPage() {
   return (
     <ProgressProvider total={TOTAL_EXERCISES} prefix="math_poly_exercise_">
       <JsonLd data={breadcrumb} />
+      <JsonLd data={learningResource} />
       <MathJaxTypeset />
 
       <div className="relative min-h-screen bg-academic-50 leading-relaxed text-slate-800">
