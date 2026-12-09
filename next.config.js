@@ -1,5 +1,5 @@
 const isProd = process.env.NODE_ENV === 'production';
-const basePath = isProd ? '/mathLessons' : '';
+const basePath = isProd ? '/clases-de-matematica' : '';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

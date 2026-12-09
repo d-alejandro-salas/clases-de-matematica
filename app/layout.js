@@ -19,7 +19,7 @@ export const viewport = {
 // Solo lo global. Title/description/canonical/OG/Twitter se definen en cada page con buildMetadata().
 export const metadata = {
   metadataBase: new URL(abs('/')),
-  title: 'Clases de Matemática en Palermo, CABA | Profesor particular',
+  title: 'Clases Particulares de Matemática en Palermo | Barrio Norte',
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
   icons: {
     icon: [
@@ -30,7 +30,7 @@ export const metadata = {
   },
   other: {
     'geo.region': 'AR-C',
-    'geo.placename': 'Palermo, Buenos Aires',
+    'geo.placename': 'Palermo, Barrio Norte, Buenos Aires',
   },
 };
 

@@ -13,15 +13,15 @@ import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 
 const DESCRIPTION =
-  'Profesor particular de Matemática en Palermo, CABA: Secundaria, CBC y universidad. Clases presenciales u online. Precios claros y primera consulta por WhatsApp.';
+  'Profesor particular de Matemática en Palermo, Barrio Norte y Recoleta. Secundaria, CBC y universidad. Clases a domicilio u online. Consultá por WhatsApp.';
 
 export const metadata = buildMetadata({
-  title: 'Clases de Matemática en Palermo, CABA | Profesor particular',
+  title: 'Clases Particulares de Matemática en Palermo | Barrio Norte',
   description: DESCRIPTION,
   path: '/',
-  ogTitle: 'Clases de Matemática en Palermo, CABA',
+  ogTitle: 'Clases Particulares de Matemática en Palermo y Barrio Norte',
   ogDescription:
-    'Profesor particular en Palermo: todos los niveles, presencial u online. Precios claros y primera consulta por WhatsApp.',
+    'Profesor particular en Palermo, Barrio Norte, Recoleta y alrededores: todos los niveles, a domicilio u online. Consultá por WhatsApp.',
 });
 
 const { duraciones, filas, moneda } = PRECIOS;
@@ -40,10 +40,21 @@ const jsonLd = {
   priceRange: `${fmt(Math.min(...todos))} - ${fmt(Math.max(...todos))}`,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Palermo, Ciudad Autónoma de Buenos Aires',
+    addressLocality: 'Palermo',
+    addressRegion: 'Ciudad Autónoma de Buenos Aires',
     addressCountry: 'AR',
   },
-  areaServed: ['Palermo', 'Palermo Soho', 'Palermo Hollywood', 'Belgrano', 'Recoleta', 'Villa Crespo'],
+  areaServed: [
+    'Palermo',
+    'Palermo Soho',
+    'Palermo Hollywood',
+    'Las Cañitas',
+    'Barrio Norte',
+    'Recoleta',
+    'Belgrano',
+    'Villa Crespo',
+    'Colegiales',
+  ],
   makesOffer: duraciones.map((d, i) => ({
     '@type': 'Offer',
     name: `Clase de Matemática de ${d} minutos`,

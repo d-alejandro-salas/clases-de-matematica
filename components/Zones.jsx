@@ -8,8 +8,8 @@ export default function Zones() {
       id="zonas"
       alt
       kicker="Zona y Modalidad"
-      title="Clases a domicilio en Palermo y alrededores"
-      lead="Voy a domicilio en todo el radio de Palermo (barrios aledaños a consultar) para brindarle comodidad y tranquilidad a las familias. También podés tomar la clase en mi domicilio en Palermo o por videollamada."
+      title="Clases a domicilio en Palermo, Barrio Norte y alrededores"
+      lead="Voy a domicilio en Palermo, Barrio Norte, Recoleta, Belgrano, Villa Crespo y Colegiales para brindarle comodidad y tranquilidad a las familias. También podés tomar la clase en mi estudio en Palermo o por videollamada."
     >
       <ul className="mt-[1.4rem] flex list-none flex-wrap gap-2 p-0">
         {ZONES.map((z) => (
